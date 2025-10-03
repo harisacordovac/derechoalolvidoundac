@@ -1,0 +1,371 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MGDD · Derecho al Olvido (UNDAC) – Prototipo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Tooltip simple sin dependencias */
+    .tip:hover .tip-bubble{opacity:1;transform:translateY(-4px)}
+    .tip-bubble{opacity:0;transition:.2s ease;}
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-cyan-500">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/20 grid place-items-center">
+          <!-- Logo placeholder -->
+          <span class="text-white font-black">U</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">MGDD · Derecho al Olvido (UNDAC)</h1>
+          <p class="text-white/80 text-sm -mt-1">Módulo de Gestión de Derechos Digitales · Prototipo Frontend</p>
+        </div>
+      </div>
+      <button id="btnAviso" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm">Aviso de privacidad</button>
+    </div>
+  </header>
+
+  <!-- Chips de Principios RGPD -->
+  <section class="max-w-7xl mx-auto px-4 mt-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
+      <!-- Cada chip enlaza a la sección donde se evidencia el principio -->
+      <a href="#sec-licitud" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          <span class="text-xs font-semibold">Licitud, Lealtad y Transparencia</span>
+        </div>
+        <div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">Formulario claro + aviso + consentimiento granular</div>
+      </a>
+      <a href="#sec-finalidad" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span class="text-xs font-semibold">Limitación de la finalidad</span></div><div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">El usuario elige para qué se usa su dato</div></a>
+      <a href="#sec-minimizacion" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span class="text-xs font-semibold">Minimización de datos</span></div><div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">Solo campos estrictamente necesarios</div></a>
+      <a href="#sec-exactitud" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span class="text-xs font-semibold">Exactitud</span></div><div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">Revisión/rectificación antes de ejecutar</div></a>
+      <a href="#sec-almacenamiento" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span class="text-xs font-semibold">Limitación del almacenamiento</span></div><div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">Plazos y supresión programada</div></a>
+      <a href="#sec-seguridad" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span class="text-xs font-semibold">Integridad y confidencialidad</span></div><div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">MFA, RBAC, cifrado y sesiones</div></a>
+      <a href="#sec-accountability" class="tip group px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 hover:border-indigo-500"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span class="text-xs font-semibold">Responsabilidad proactiva</span></div><div class="tip-bubble bg-black/80 text-xs p-2 rounded mt-1">Bitácora, KPIs, constancias</div></a>
+    </div>
+  </section>
+
+  <!-- Layout principal con navegación lateral -->
+  <main class="max-w-7xl mx-auto px-4 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Nav lateral -->
+    <nav class="lg:col-span-3 space-y-2">
+      <button data-section="solicitud" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">1) Solicitar supresión</button>
+      <button data-section="finalidad" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">2) Finalidad & Retención</button>
+      <button data-section="minimizacion" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">3) Minimización</button>
+      <button data-section="exactitud" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">4) Exactitud</button>
+      <button data-section="almacenamiento" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">5) Almacenamiento</button>
+      <button data-section="seguridad" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">6) Seguridad</button>
+      <button data-section="accountability" class="navbtn w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-700">7) Transparencia & KPIs</button>
+    </nav>
+
+    <!-- Contenido -->
+    <section class="lg:col-span-9 space-y-6">
+
+      <!-- 1 Solicitud -->
+      <div id="sec-solicitud" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">1) Solicitud de ejercicio de derecho</h2>
+          <span id="sec-licitud" class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: Licitud/Transparencia</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="block">ID universitario*<input id="in-id" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700" placeholder="2020-12345" required></label>
+          <label class="block">Correo de contacto*<input id="in-mail" type="email" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700" placeholder="tu@mail.com" required></label>
+          <label class="block md:col-span-2">Alcance de la solicitud*<select id="in-alcance" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700"><option>Correo institucional</option><option>Publicaciones en LMS</option><option>Intranet/Buscador</option><option>Repositorio (anonimización)</option></select></label>
+          <label class="block md:col-span-2">Motivo (opcional)<textarea id="in-motivo" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700" rows="3" placeholder="Describir brevemente"></textarea></label>
+          <fieldset class="md:col-span-2 border border-slate-800 rounded-xl p-4">
+            <legend class="px-2 text-sm text-slate-300">Consentimiento y transparencia</legend>
+            <label class="flex items-start gap-2 text-sm"><input id="chk-priv" type="checkbox" class="mt-1"> <span>He leído el <a href="#" class="underline">aviso de privacidad</a> y entiendo el tratamiento y plazos.</span></label>
+            <label class="flex items-start gap-2 text-sm mt-2"><input id="chk-notif" type="checkbox" class="mt-1"> <span>Acepto recibir notificaciones del estado de mi solicitud.</span></label>
+          </fieldset>
+          <div class="md:col-span-2 flex gap-3">
+            <button id="btnEnviar" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500">Enviar solicitud</button>
+            <p id="msgSolicitud" class="text-sm text-slate-400"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Finalidad & Retención -->
+      <div id="sec-finalidad" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">2) Finalidad & Retención</h2>
+          <span class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: Limitación de la finalidad / Almacenamiento</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <fieldset class="border border-slate-800 rounded-xl p-4">
+            <legend class="px-2 text-sm text-slate-300">Finalidades permitidas</legend>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" checked disabled> Atención de solicitud ARCO</label>
+            <label class="flex items-center gap-2 text-sm"><input id="fin-estad" type="checkbox"> Estadísticas internas (datos anonimizados)</label>
+            <label class="flex items-center gap-2 text-sm"><input id="fin-mark" type="checkbox"> Contacto para bolsa de egresados (requiere consentimiento)</label>
+          </fieldset>
+          <fieldset class="border border-slate-800 rounded-xl p-4">
+            <legend class="px-2 text-sm text-slate-300">Política de retención</legend>
+            <label class="block text-sm">Categoría<select id="cat-ret" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700"><option value="correo">Correo institucional</option><option value="lms">Foros/Tareas (LMS)</option><option value="repo">Repositorio</option><option value="intra">Intranet/Buscador</option></select></label>
+            <label class="block text-sm mt-2">Plazo<select id="plazo" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700"><option value="0">Baja inmediata</option><option value="30">30 días</option><option value="365">12 meses</option></select></label>
+            <p id="descRet" class="text-xs text-slate-400 mt-2">Selecciona una categoría para ver la justificación.</p>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- 3 Minimización -->
+      <div id="sec-minimizacion" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">3) Minimización de datos</h2>
+          <span class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: Solo campos necesarios</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 gap-4">
+          <details class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+            <summary class="cursor-pointer">Datos opcionales (plegables)</summary>
+            <div class="grid md:grid-cols-2 gap-4 mt-3">
+              <label class="block text-sm">Teléfono (opcional)<input class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700"></label>
+              <label class="block text-sm">Adjuntar sustento (opcional)<input type="file" class="mt-1 w-full text-sm" /></label>
+            </div>
+          </details>
+          <p class="text-sm text-slate-400">Nota: Los campos obligatorios están marcados con *. Los opcionales están ocultos por defecto.</p>
+        </div>
+      </div>
+
+      <!-- 4 Exactitud -->
+      <div id="sec-exactitud" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">4) Exactitud (rectificación previa)</h2>
+          <span class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: Rectificación</span>
+        </div>
+        <div class="p-5">
+          <table class="min-w-full text-sm">
+            <thead class="text-slate-400">
+              <tr><th class="text-left py-2">Campo</th><th class="text-left">Valor</th><th></th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr><td class="py-2">Correo institucional</td><td><input id="valCorreo" class="px-2 py-1 bg-slate-800 border border-slate-700 rounded w-72" value="hcordova@undac.edu.pe"/></td><td><button class="text-xs px-3 py-1 bg-slate-700 rounded" onclick="toast('Guardado')">Guardar</button></td></tr>
+              <tr><td class="py-2">Alias en foros (LMS)</td><td><input id="valAlias" class="px-2 py-1 bg-slate-800 border border-slate-700 rounded w-72" value="HarisaC"/></td><td><button class="text-xs px-3 py-1 bg-slate-700 rounded" onclick="toast('Guardado')">Guardar</button></td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-slate-400 mt-2">Revisa y corrige antes de ejecutar la supresión/anonimización.</p>
+        </div>
+      </div>
+
+      <!-- 5 Almacenamiento -->
+      <div id="sec-almacenamiento" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">5) Limitación del almacenamiento</h2>
+          <span class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: Plazos y supresión</span>
+        </div>
+        <div class="p-5 grid md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <label class="block text-sm">Categoría<select id="catAuto" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700"><option>Correo institucional</option><option>Foros/Tareas (LMS)</option><option>Intranet/Buscador</option></select></label>
+            <label class="block text-sm">Política de borrado<select id="polBorrado" class="mt-1 w-full px-3 py-2 bg-slate-800 rounded border border-slate-700"><option>Baja inmediata</option><option>Supresión a 30 días</option><option>Supresión a 12 meses</option></select></label>
+            <button class="px-4 py-2 bg-slate-700 rounded" onclick="toast('Programado')">Programar supresión</button>
+          </div>
+          <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-sm">
+            <p class="font-medium">Backups</p>
+            <p class="text-slate-300">Los datos marcados para supresión no se reintroducirán en restauraciones; se eliminarán en el próximo ciclo de retención.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Seguridad -->
+      <div id="sec-seguridad" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">6) Integridad y confidencialidad</h2>
+          <span class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: MFA · RBAC · Sesiones</span>
+        </div>
+        <div class="p-5 grid md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <label class="flex items-center gap-2 text-sm"><input id="mfa" type="checkbox" class="scale-110"> Activar segundo factor (MFA)</label>
+            <label class="flex items-center gap-2 text-sm"><input id="cifrado" type="checkbox" checked disabled class="scale-110"> Cifrado en tránsito y reposo (activo)</label>
+            <label class="flex items-center gap-2 text-sm"><input id="rbac" type="checkbox" checked disabled class="scale-110"> Acceso por rol (Oficial de Datos, Secretaría, TI)</label>
+          </div>
+          <div>
+            <p class="text-sm mb-2">Sesiones activas</p>
+            <table class="min-w-full text-sm">
+              <thead class="text-slate-400"><tr><th class="text-left py-2">Dispositivo</th><th class="text-left">Ubicación</th><th></th></tr></thead>
+              <tbody class="divide-y divide-slate-800">
+                <tr><td class="py-2">Laptop – Chrome</td><td>Huancayo</td><td><button class="text-xs px-3 py-1 bg-slate-700 rounded" onclick="toast('Sesión cerrada')">Cerrar</button></td></tr>
+                <tr><td class="py-2">Móvil – Android</td><td>Cerro de Pasco</td><td><button class="text-xs px-3 py-1 bg-slate-700 rounded" onclick="toast('Sesión cerrada')">Cerrar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Transparencia & KPIs (Accountability) -->
+      <div id="sec-accountability" class="card bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">7) Transparencia, constancias y KPIs</h2>
+          <span id="sec-accountability-tag" class="text-[10px] px-2 py-1 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-600/40">Evidencia: Responsabilidad proactiva</span>
+        </div>
+        <div class="p-5 space-y-6">
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700"><p class="text-xs text-slate-400">Solicitudes (mes)</p><p id="kpiTotal" class="text-2xl font-bold">0</p></div>
+            <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700"><p class="text-xs text-slate-400">Dentro de SLA</p><p id="kpiSLA" class="text-2xl font-bold">0%</p></div>
+            <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700"><p class="text-xs text-slate-400">T. medio de resolución</p><p id="kpiTMR" class="text-2xl font-bold">—</p></div>
+            <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700"><p class="text-xs text-slate-400">Evidencias completas</p><p id="kpiEvi" class="text-2xl font-bold">100%</p></div>
+          </div>
+
+          <!-- Tabla bitácora (resumen) -->
+          <div class="bg-slate-800/40 rounded-xl border border-slate-700">
+            <div class="p-4 border-b border-slate-700 flex items-center justify-between">
+              <h3 class="font-semibold">Bitácora de evidencias (resumen)</h3>
+              <button id="btnConstancia" class="px-3 py-2 bg-indigo-600 rounded-lg">Generar constancia</button>
+            </div>
+            <div class="p-4 overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="text-slate-400"><tr><th class="text-left py-2">Expediente</th><th>Fecha</th><th>Sistema</th><th>Acción</th><th>Estado</th></tr></thead>
+                <tbody id="tablaBitacora" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Modal aviso de privacidad -->
+  <div id="modalAviso" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-semibold">Aviso de privacidad (demo)</h3>
+        <button onclick="toggleAviso(false)" class="text-slate-300">✕</button>
+      </div>
+      <div class="p-5 text-sm space-y-3">
+        <p>Tratamos tus datos para atender tu solicitud de derechos ARCO. Para estadísticas solo usamos datos anonimizados. Puedes retirar tu consentimiento en cualquier momento.</p>
+        <ul class="list-disc ml-5 text-slate-300">
+          <li>Responsable: Universidad (Oficial de Datos).</li>
+          <li>Plazos: primera respuesta 3 días hábiles; cierre en 20 días hábiles.</li>
+          <li>Canales: portal MGDD y correo de contacto.</li>
+        </ul>
+      </div>
+      <div class="px-5 py-4 border-t border-slate-800 text-right">
+        <button class="px-3 py-2 bg-slate-700 rounded" onclick="toggleAviso(false)">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 px-4 py-2 rounded-lg bg-white/10 border border-white/20 hidden">Guardado</div>
+
+  <script>
+    // Navegación entre secciones
+    const sections = {
+      solicitud: document.getElementById('sec-solicitud'),
+      finalidad: document.getElementById('sec-finalidad'),
+      minimizacion: document.getElementById('sec-minimizacion'),
+      exactitud: document.getElementById('sec-exactitud'),
+      almacenamiento: document.getElementById('sec-almacenamiento'),
+      seguridad: document.getElementById('sec-seguridad'),
+      accountability: document.getElementById('sec-accountability'),
+    };
+    document.querySelectorAll('.navbtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const sec = btn.dataset.section;
+        Object.values(sections).forEach(s=>s.classList.add('hidden'));
+        sections[sec].classList.remove('hidden');
+      });
+    });
+
+    // Aviso de privacidad modal
+    const modalAviso = document.getElementById('modalAviso');
+    document.getElementById('btnAviso').addEventListener('click', ()=> toggleAviso(true));
+    function toggleAviso(show){ modalAviso.classList.toggle('hidden', !show); modalAviso.classList.toggle('flex', show); }
+
+    // Mensaje de solicitud y KPIs demo
+    const msg = document.getElementById('msgSolicitud');
+    const bitacoraBody = document.getElementById('tablaBitacora');
+    const kpiTotal = document.getElementById('kpiTotal');
+    const kpiSLA = document.getElementById('kpiSLA');
+    const kpiTMR = document.getElementById('kpiTMR');
+
+    let casos = [
+      {exp:'ARCO-2025-000123', fecha:'02/10/2025', sistema:'LMS', accion:'Anonimizar foros', estado:'Cerrada', dias:9},
+      {exp:'ARCO-2025-000124', fecha:'03/10/2025', sistema:'Correo', accion:'Baja de cuenta', estado:'En ejecución', dias:5},
+      {exp:'ARCO-2025-000125', fecha:'04/10/2025', sistema:'Buscador', accion:'Desindexar', estado:'En evaluación', dias:1},
+    ];
+
+    function renderKPIs(){
+      kpiTotal.textContent = casos.length;
+      const dentroSLA = casos.filter(c=>c.dias<=20).length;
+      kpiSLA.textContent = Math.round((dentroSLA/casos.length)*100)+'%';
+      const prom = Math.round((casos.reduce((a,c)=>a+c.dias,0)/casos.length)*10)/10;
+      kpiTMR.textContent = prom+' días';
+    }
+    function renderBitacora(){
+      bitacoraBody.innerHTML = casos.map(c=>`<tr>
+        <td class="py-2">${c.exp}</td>
+        <td>${c.fecha}</td>
+        <td>${c.sistema}</td>
+        <td>${c.accion}</td>
+        <td><span class="px-2 py-1 rounded ${c.estado==='Cerrada'?'bg-emerald-500/20 text-emerald-300':c.estado==='En ejecución'?'bg-amber-500/20 text-amber-300':'bg-sky-500/20 text-sky-300'}">${c.estado}</span></td>
+      </tr>`).join('');
+    }
+    renderKPIs();
+    renderBitacora();
+
+    // Descripción automática de retención
+    const descRet = document.getElementById('descRet');
+    document.getElementById('cat-ret').addEventListener('change', (e)=>{
+      const v = e.target.value;
+      const map = {
+        correo: 'Correo institucional: baja inmediata al concluir el vínculo académico.',
+        lms: 'Foros/Tareas: anonimización y purga a los 12 meses.',
+        repo: 'Repositorio: conservar; publicar versión anonimizada si aplica.',
+        intra: 'Intranet/Buscador: desindexación y eliminación inmediata.'
+      };
+      descRet.textContent = map[v] || 'Selecciona una categoría para ver la justificación.';
+    });
+
+    // Enviar solicitud (demo)
+    document.getElementById('btnEnviar').addEventListener('click', ()=>{
+      const id = document.getElementById('in-id').value.trim();
+      const mail = document.getElementById('in-mail').value.trim();
+      const alcance = document.getElementById('in-alcance').value;
+      const priv = document.getElementById('chk-priv').checked;
+      if(!id || !mail || !alcance || !priv){
+        msg.textContent = 'Completa los campos obligatorios y acepta el aviso de privacidad.';
+        msg.className = 'text-sm text-amber-300';
+        return;
+      }
+      const nuevo = {exp:'ARCO-2025-'+String(100000 + Math.floor(Math.random()*900000)), fecha:new Date().toLocaleDateString('es-PE'), sistema: alcance.includes('LMS')?'LMS': alcance.includes('Correo')?'Correo':'Varios', accion:'Pendiente de calificación', estado:'Recibida', dias:0};
+      casos.unshift(nuevo);
+      renderKPIs();
+      renderBitacora();
+      msg.textContent = 'Solicitud registrada. Recibirás el acuse en tu correo.';
+      msg.className = 'text-sm text-emerald-300';
+    });
+
+    // Constancia (descarga .txt demo)
+    document.getElementById('btnConstancia').addEventListener('click', ()=>{
+      const c = casos.find(x=>x.estado==='Cerrada') || casos[0];
+      const texto = `CONSTANCIA DE EJECUCIÓN\nExpediente: ${c.exp}\nSistemas: ${c.sistema}\nAcción: ${c.accion}\nFecha: ${new Date().toLocaleString('es-PE')}\n---\nLa Universidad deja constancia que las acciones aprobadas fueron ejecutadas y registradas en la bitácora.`;
+      const blob = new Blob([texto], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `constancia_${c.exp}.txt`; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    function toast(t){ toastEl.textContent = t; toastEl.classList.remove('hidden'); setTimeout(()=>toastEl.classList.add('hidden'), 1400); }
+  </script>
+
+  <!-- Anclas invisibles para chips -->
+  <div id="sec-licitud"></div>
+  <div id="sec-finalidad"></div>
+  <div id="sec-minimizacion"></div>
+  <div id="sec-exactitud"></div>
+  <div id="sec-almacenamiento"></div>
+  <div id="sec-seguridad"></div>
+  <div id="sec-accountability"></div>
+
+  <footer class="max-w-7xl mx-auto px-4 py-10 text-xs text-slate-400">
+    Prototipo educativo · MGDD UNDAC · Demostración de 7 principios RGPD en UI.
+  </footer>
+</body>
+</html>
